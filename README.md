@@ -3,7 +3,7 @@
 A musical album turned into an **interactive cassette tape** you click and listen to.
 Press play, rewind, fast-forward — just like the good old days.
 
-**Live demo:** [thatafro.netlify.app](https://thatafro.netlify.app/)
+**Live demo:** [https://hikwamehluli.github.io/the-frequency](https://hikwamehluli.github.io/the-frequency/)
 
 This project is meant to **inspire non-coders**. If you have never built a website
 before, you are in the right place: everything here is plain HTML, simple styling and
@@ -107,4 +107,4 @@ have fun — that is the whole point.
 
 ---
 
-Made with love by [thatAfro](https://thatafro.netlify.app).
+The Frequency by [thatAfro](https://thatafro.netlify.app).

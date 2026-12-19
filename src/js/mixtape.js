@@ -10,7 +10,7 @@ const SOUNDS_PATH = './public/sounds/';
 // Bump this number whenever you change the songs or sounds. The audio URLs
 // carry it as ?v=, so returning visitors get the new files instead of a
 // long-cached old copy (see the _headers file for the caching rules).
-const MUSIC_VERSION = 1;
+const MUSIC_VERSION = 19122026;
 
 // A few tunable numbers, named so the code reads clearly.
 const WHEEL_MAX = 70; // biggest wheel shadow size, in px
@@ -26,14 +26,14 @@ const DEFAULTS = {
 	sideATitle: 'The Frequency - Side A',
 	sideBTitle: 'The Frequency - Side B',
 	songs: [
-		'Anomaly',
 		'Ama Feelings',
 		'Wake Up, My Afros',
 		'Thula Wena',
 		'Bass Culture (Amapiano Mix)',
-		'Let My People Be Free',
 		'I Wish You Could See',
-		'Dream Girl',		
+		'Anomaly',
+		'Dream Girl',
+		'Let My People Be Free',
 	],
 	fallbackMessage: 'HTML5 audio not supported',
 	initialVolume: 0.7,
@@ -264,7 +264,6 @@ export class Cassette {
 			this.audio.play();
 			this.isMoving = true;
 			this.setWheelAnimation('2s', 'play');
-			this.setPlaying(true);
 		};
 
 		// If the song is already loaded, start now; otherwise wait for `canplay`.
@@ -293,7 +292,6 @@ export class Cassette {
 		this.stopWheels();
 		this.audio.pause();
 		this.stopTimer();
-		this.setPlaying(false);
 	}
 
 	// Work out exactly which song should be playing, from any point in time.
@@ -385,11 +383,6 @@ export class Cassette {
 		);
 		const pressed = { play: this.playBtn, rewind: this.rewindBtn, forward: this.forwardBtn };
 		if (pressed[name]) pressed[name].classList.add('active-btn');
-	}
-
-	// Tell the page a song is playing, so the background can animate only then.
-	setPlaying(playing) {
-		document.body.classList.toggle('is-playing', playing);
 	}
 
 	setSidesStatus(status) {
