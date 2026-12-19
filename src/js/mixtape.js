@@ -27,10 +27,13 @@ const DEFAULTS = {
 	sideBTitle: 'The Frequency - Side B',
 	songs: [
 		'Ama Feelings',
-		'Ama Feelings Instrumental',
+		'Anomaly',
 		'Bass Culture (Amapiano Mix)',
-		'Bass Culture Instrumental',
-		'The Frequency Instrumental',
+		'Dream Girl',
+		'I Wish You Could See',
+		'Let My People Be Free',
+		'Thula Wena',
+		'Wake Up, My Afros'
 	],
 	fallbackMessage: 'HTML5 audio not supported',
 	initialVolume: 0.7,
