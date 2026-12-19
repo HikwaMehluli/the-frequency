@@ -102,19 +102,8 @@ have fun — that is the whole point.
 
 ## License
 
-This project is free to use, share and build on. It uses two licenses:
-
-- **The code** (HTML, SCSS and JavaScript) is under the **MIT License** — see
-  [`LICENSE`](LICENSE). Use it, change it, even sell it, as long as you keep the
-  copyright notice.
-- **The music** (the songs in `public/music/`) is under the **Creative Commons
-  Attribution 4.0 (CC BY 4.0)** license — see
-  [`LICENSE-MUSIC.md`](LICENSE-MUSIC.md). Share, remix or reuse the songs (even
-  commercially) as long as you **credit thatAfro**.
-
-Please credit the music like this:
-
-> Music by thatAfro — https://thatafro.netlify.app
+- **Code** (HTML, SCSS, and JavaScript) is licensed under the **MIT License** — see [`LICENSE`](LICENSE). You may use, modify, and distribute it, provided the copyright notice is retained.
+- **Music** (all songs in `public/music/`) is the property of **Mehluli Hikwa (thatAfro)**. It may not be used in commercial projects or shared on streaming platforms or social media without prior written and signed permission (NDA) from Mehluli Hikwa (thatAfro). Unauthorized use may result in legal action. Downloading for personal, non-commercial listening is permitted.
 
 ---
 
