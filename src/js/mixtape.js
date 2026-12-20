@@ -14,7 +14,7 @@ const LYRICS_PATH = './public/lyrics/';
 // Bump this number whenever you change the songs or sounds. The audio URLs
 // carry it as ?v=, so returning visitors get the new files instead of a
 // long-cached old copy (see the _headers file for the caching rules).
-const MUSIC_VERSION = 19122026;
+const MUSIC_VERSION = 2;
 
 // A few tunable numbers, named so the code reads clearly.
 const WHEEL_MAX = 70; // biggest wheel shadow size, in px
