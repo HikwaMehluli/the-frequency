@@ -3,7 +3,7 @@
 
 import '../scss/_entry.scss';
 import { initSidebar } from './sidebar.js';
-import { initCassette } from './mixtape.js'; // This file also imports lyrics.js
+import { initCassette } from './mixtape.js'; // This file also imports lyrics.js & contact.js, so they are included in the bundle.
 
 initSidebar();
 initCassette('#mix-tape');

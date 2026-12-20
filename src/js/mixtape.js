@@ -333,8 +333,10 @@ export class Cassette {
 
 		// We have run out of songs on this side.
 		if (pos >= this.activeSide().duration) {
-			this.stop();
+			this.sideTime = this.activeSide().duration;
+			this.updateWheelValue(this.getWheelValues(this.sideTime));
 			this.setSidesStatus('end');
+			this.stop();
 			return null;
 		}
 
@@ -388,16 +390,21 @@ export class Cassette {
 		}
 
 		playSound('switch');
+		const ended = this.activeSide().status === 'end';
 		this.lastAction = '';
 
 		this.sideNumber = this.sideNumber === 1 ? 2 : 1;
 		const flipToSideB = this.sideNumber === 2;
 		this.tape.style.transform = `rotate3d(0, 1, 0, ${flipToSideB ? -180 : 0}deg)`;
 
+		// If the old side finished, start the new side from the beginning.
+		// Otherwise keep the same point in the album.
+		this.sideTime = ended ? 0 : this.wheelTime();
+		if (ended) this.updateWheelValue(this.getWheelValues(0));
+
 		setTimeout(() => {
 			this.coverA.style.display = flipToSideB ? 'none' : 'block';
 			this.coverB.style.display = flipToSideB ? 'block' : 'none';
-			this.sideTime = this.wheelTime();
 		}, FLIP_MS);
 	}
 
