@@ -3,14 +3,18 @@
 // and handles play / stop / rewind / forward / switch-side.
 
 import { populateContact } from './contact.js';
+import { Lyrics } from './lyrics.js';
 
 const SONGS_PATH = './public/music/';
 const SOUNDS_PATH = './public/sounds/';
+// Lyrics: public/lyrics/<song name>.srt (lines) + <song name>.words.srt (word timing).
+// Same name as the mp3. The .words.srt is optional.
+const LYRICS_PATH = './public/lyrics/';
 
 // Bump this number whenever you change the songs or sounds. The audio URLs
 // carry it as ?v=, so returning visitors get the new files instead of a
 // long-cached old copy (see the _headers file for the caching rules).
-const MUSIC_VERSION = 18122026;
+const MUSIC_VERSION = 19122026;
 
 // A few tunable numbers, named so the code reads clearly.
 const WHEEL_MAX = 70; // biggest wheel shadow size, in px
@@ -26,13 +30,15 @@ const DEFAULTS = {
 	sideATitle: 'The Frequency - Side A',
 	sideBTitle: 'The Frequency - Side B',
 	songs: [
+		'Dream Girl',
+		
 		'Wake Up, My Afros',
 		'Ama Feelings',
 		'Thula Wena',
 		'Bass Culture',
 		'I Wish You Could See',
 		'Anomaly',
-		'Dream Girl',
+		
 		'Let My People Be Free',
 	],
 	fallbackMessage: 'HTML5 audio not supported',
@@ -91,7 +97,7 @@ function hideNotice() {
 function playSound(name, loop = false) {
 	const audio = new Audio(`${SOUNDS_PATH}${name}.${AUDIO_TYPE}?v=${MUSIC_VERSION}`);
 	audio.loop = loop;
-	audio.play().catch(() => {});
+	audio.play().catch(() => { });
 	return audio;
 }
 
@@ -100,6 +106,10 @@ class Song {
 	constructor(name) {
 		this.name = name;
 		this.src = `${SONGS_PATH}${name}.${AUDIO_TYPE}?v=${MUSIC_VERSION}`;
+		this.lyricFiles = {
+			srt: `${LYRICS_PATH}${name}.srt?v=${MUSIC_VERSION}`,
+			words: `${LYRICS_PATH}${name}.words.srt?v=${MUSIC_VERSION}`,
+		};
 		this.duration = 0;
 	}
 
@@ -143,6 +153,7 @@ export class Cassette {
 		this.isSeeking = false;
 		this.timerId = undefined;
 		this.moveSound = undefined;
+		this.scrubSong = null; // song whose lyrics are showing while seeking
 	}
 
 	async init() {
@@ -202,6 +213,7 @@ export class Cassette {
 		this.el.prepend(this.audio);
 
 		this.createControls();
+		this.createLyrics();
 
 		this.tape = this.el.querySelector('.tape-container');
 		this.wheelLeft = this.tape.querySelector('.left-wheel');
@@ -210,6 +222,14 @@ export class Cassette {
 		this.coverB = this.tape.querySelector('.side-b-of-tape');
 		this.coverA.style.display = 'block';
 		this.coverB.style.display = 'none';
+	}
+
+	// The lyrics sit between the tape and the buttons.
+	createLyrics() {
+		const box = document.createElement('div');
+		box.className = 'lyrics';
+		this.el.insertBefore(box, this.el.querySelector('.controls-container'));
+		this.lyrics = new Lyrics(this.audio, box);
 	}
 
 	createControls() {
@@ -261,6 +281,8 @@ export class Cassette {
 		// Start once the song is ready to play.
 		const startPlayback = () => {
 			this.audio.currentTime = info.timeInSong;
+			this.lyrics.follow();
+			this.lyrics.show();
 			this.audio.play();
 			this.isMoving = true;
 			this.setWheelAnimation('2s', 'play');
@@ -277,6 +299,7 @@ export class Cassette {
 	prepareSong(info) {
 		const songs = this.activeSide().songs;
 		this.audio.src = songs[info.songIndex].src;
+		this.lyrics.load(songs[info.songIndex].lyricFiles);
 	}
 
 	stop(silent = false) {
@@ -290,6 +313,7 @@ export class Cassette {
 			this.moveSound = undefined;
 		}
 		this.stopWheels();
+		this.lyrics?.freeze(); // keep the last lyric line showing
 		this.audio.pause();
 		this.stopTimer();
 	}
@@ -348,6 +372,7 @@ export class Cassette {
 
 		this.lastAction = direction;
 		this.updateStatus();
+		this.scrubSong = null;
 
 		this.isMoving = true;
 		this.moveSound = playSound(direction === 'forward' ? 'fforward' : 'rewind', true);
@@ -468,11 +493,24 @@ export class Cassette {
 			return;
 		}
 
+		this.scrubLyrics(pos);
+
 		// Pad each tick so the speed stays accurate.
 		const drift = Date.now() - this.tickStart - this.tickTime;
 		if (this.isSeeking) {
 			this.timerId = setTimeout(() => this.onTick(), SEEK_TICK_MS - drift);
 		}
+	}
+
+	// Show the lyrics for whatever part of the tape is passing the head.
+	scrubLyrics(pos) {
+		const info = this.getSongInfoByTime(pos);
+		const song = this.activeSide().songs[info.songIndex];
+		if (this.scrubSong !== song) {
+			this.scrubSong = song;
+			this.lyrics.load(song.lyricFiles);
+		}
+		this.lyrics.scrubTo(info.timeInSong);
 	}
 
 	stopTimer() {

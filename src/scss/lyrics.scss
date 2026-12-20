@@ -1,0 +1,32 @@
+// Lyrics under the cassette. Add `@use 'lyrics';` (or @import) to _entry.scss.
+.lyrics {
+	width: 100%;
+	max-width: 586px;
+	min-height: 3.2em; // reserved so the layout doesn't jump between lines
+	margin: 16px auto 0;
+	padding: 0 8px;
+	text-align: center;
+	color: var(--white-color);
+	font-size: clamp(14px, 3.6vw, 20px);
+	line-height: 1.4;
+	text-shadow: 0 2px 6px #000;
+	pointer-events: none;
+	user-select: none;
+
+	&.lyrics-empty {
+		font-style: italic;
+		opacity: 0.6;
+	}
+}
+
+.lyrics-line {
+	margin: 0;
+}
+
+.lyrics-word {
+	opacity: 0.45;
+	transition: opacity 0.15s, color 0.15s;
+
+	&.sung { opacity: 1; }
+	&.now { opacity: 1; color: var(--accent-color); }
+}

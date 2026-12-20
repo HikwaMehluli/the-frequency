@@ -1,8 +1,9 @@
-// Service worker: keeps the album's music and sound effects in the browser
+// Service worker: keeps the album's music, sound effects and lyrics in the browser
 // after the first visit, so return listeners don't download them again.
 // It works on any host, including GitHub Pages, which can't set cache headers.
-// Audio URLs carry ?v=<MUSIC_VERSION> (see src/js/mixtape.js); bumping that
-// number makes this worker fetch and store the new files automatically.
+// Audio and lyric URLs carry ?v=<MUSIC_VERSION> (see src/js/mixtape.js); bumping
+// that number makes this worker fetch and store the new files automatically,
+// so bump it whenever you edit a song or a lyric file.
 
 const CACHE_NAME = 'the-frequency-audio';
 
@@ -22,13 +23,15 @@ async function cleanUpOldCaches() {
 	await Promise.all(old.map((name) => caches.delete(name)));
 }
 
-// Only the big audio files are cached. Everything else loads from the network
+// Only the audio files and the small lyric files are cached. Everything else loads from the network
 // as normal, so page and app updates always come through.
 self.addEventListener('fetch', (event) => {
 	const url = new URL(event.request.url);
-	const isAudio =
-		url.pathname.includes('/public/music/') || url.pathname.includes('/public/sounds/');
-	if (!isAudio) return;
+	const isCached =
+		url.pathname.includes('/public/music/') ||
+		url.pathname.includes('/public/sounds/') ||
+		url.pathname.includes('/public/lyrics/');
+	if (!isCached) return;
 
 	event.respondWith(serve(event.request));
 });
