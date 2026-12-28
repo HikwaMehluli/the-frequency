@@ -32,10 +32,8 @@ const DEFAULTS = {
 	songs: [
 		'Wake Up, My Afros',
 		'Dream Girl',
-		'Ama Feelings',
 		'Thula Wena',
 		'Bass Culture',
-		'I Wish You Could See',
 		'Anomaly',	
 		'Let My People Be Free',
 	],
