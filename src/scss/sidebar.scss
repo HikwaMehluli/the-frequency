@@ -1,162 +1,154 @@
 //
-// Sidebar Menu - Change colors in themes.scss
+// Sidebar Menu
 //
 .sidebar-menu {
-    background-color: var(--black-color);
-    color: var(--white-color);
-    position: fixed;
-    top: 0;
-    left: -420px;
-    overflow-y: scroll;
-    // Stacks the sections in a column so the contact row can sit at the bottom.
-    display: flex;
-    flex-direction: column;
+	background-color: var(--black-color);
+	color: var(--white-color);
+	position: fixed;
+	top: 0;
+	left: -420px;
+	overflow-y: scroll;
+	// Stacks the sections in a column so the contact row can sit at the bottom.
+	display: flex;
+	flex-direction: column;
 
-    /* Hidden by default */
-    margin: 0 auto;
-    padding: 20px;
-    max-width: 400px;
-    width: 95%;
-    height: 100%;
-    transition: var(--transition);
-    z-index: 1000;
-    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.6);
+	/* Hidden by default */
+	margin: 0 auto;
+	padding: 20px;
+	max-width: 400px;
+	width: 95%;
+	height: 100%;
+	transition: var(--transition);
+	z-index: 1000;
+	box-shadow: 2px 0 10px rgba(0, 0, 0, 0.6);
 
-    // When menu Open
-    &.active {
-        left: 0;
-    }
+	// When menu Open
+	&.active {
+		left: 0;
+	}
+
+	// Playlist Styles
+	h2 {
+		margin: 5px 0 10px 0;
+		padding-bottom: 20px;
+	}
+
+	h3 {
+		color: var(--accent-color);
+		margin: 0;
+	}
+
+	ul {
+		list-style: none;
+		margin-top: 5px;
+		padding: 0;
+
+		li {
+			padding: 8px 0;
+			border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+			font-size: 14px;
+			transition: var(--transition);
+		}
+	}
 }
 
 .sidebar-menu-open,
 .sidebar-menu-close {
-    border-radius: 50%;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 600;
-    transition: var(--transition);
+	border-radius: 50%;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 600;
+	transition: var(--transition);
+
+	&:hover {
+		background-color: transparent;
+		border-color: var(--white-color);
+		color: var(--white-color);
+	}
 }
 
 .sidebar-menu-open {
-    background-color: var(--white-color);
-    border: 2px solid var(--black-color);
-    color: var(--black-color);
-    position: fixed;
-    top: 20px;
-    left: 20px;
-    width: 50px;
-    height: 50px;
-    font-size: 20px;
-    // Sit above the full-screen tape so its clicks are not swallowed,
-    // but below the overlay (999) and menu (1000) so it hides when open.
-    z-index: 1;
-
-    &:hover {
-        background-color: transparent;
-        border: 2px solid var(--white-color);
-        color: var(--white-color);
-    }
+	background-color: var(--white-color);
+	border: 2px solid var(--black-color);
+	color: var(--black-color);
+	position: fixed;
+	top: 20px;
+	left: 20px;
+	width: 50px;
+	height: 50px;
+	font-size: 20px;
+	// Sit above the full-screen tape so its clicks are not swallowed,
+	// but below the overlay (999) and menu (1000) so it hides when open.
+	z-index: 1;
 }
 
 .sidebar-menu-close {
-    background-color: var(--accent-color);
-    border: 2px solid var(--white-color);
-    color: var(--white-color);
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    width: 40px;
-    height: 40px;
-    font-size: 18px;
-
-    &:hover {
-        background-color: transparent;
-        border: 2px solid var(--white-color);
-        color: var(--white-color);
-    }
-}
-
-// Playlist Styles
-.sidebar-menu {
-    h2 {
-        margin: 5px 0 10px 0;
-        padding-bottom: 20px;
-    }
-
-    h3 {
-        color: var(--accent-color);
-        margin: 0;
-    }
-
-    ul {
-        list-style: none;
-        margin-top: 5px;
-        padding: 0;
-
-        li {
-            padding: 8px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-            font-size: 14px;
-            transition: var(--transition);
-        }
-    }
+	background-color: var(--accent-color);
+	border: 2px solid var(--white-color);
+	color: var(--white-color);
+	position: absolute;
+	top: 20px;
+	right: 20px;
+	width: 40px;
+	height: 40px;
+	font-size: 18px;
 }
 
 // Contact block pinned to the bottom of the menu.
 .sidebar-contact {
-    border-top: 1px solid rgba(255, 255, 255, 0.3);
-    margin-top: auto;
-    padding-top: 15px;
-    text-align: center;
+	border-top: 1px solid rgba(255, 255, 255, 0.3);
+	margin-top: auto;
+	padding-top: 15px;
+	text-align: center;
 
-    // Always one line, even on small screens: nowrap + a font size that
-    // shrinks with the screen (clamp = min, fluid middle, max).
-    .sidebar-contact-text {
-        margin: 0 0 16px;
-        font-size: clamp(0.65rem, 3.2vw, 0.85rem);
-        white-space: nowrap;
-        color: var(--white-color);
-    }
+	// Always one line, even on small screens: nowrap + a font size that
+	// shrinks with the screen (clamp = min, fluid middle, max).
+	.sidebar-contact-text {
+		margin: 0 0 16px;
+		font-size: clamp(0.65rem, 3.2vw, 0.85rem);
+		white-space: nowrap;
+		color: var(--white-color);
+	}
 
-    .sidebar-contact-icons {
-        display: flex;
-        justify-content: center;
-        gap: 24px;
+	.sidebar-contact-icons {
+		display: flex;
+		justify-content: center;
+		gap: 24px;
 
-        a {
-            color: var(--white-color);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: var(--transition);
+		a {
+			color: var(--white-color);
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			transition: var(--transition);
 
-            &:hover {
-                color: var(--accent-color);
-                transform: translateY(-2px);
-            }
-        }
-    }
+			&:hover {
+				color: var(--accent-color);
+				transform: translateY(-2px);
+			}
+		}
+	}
 }
 
 //
 // Overlay for when sidebar is open
 //
 .sidebar-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.3);
-    z-index: 999;
-    opacity: 0;
-    visibility: hidden;
-    transition: var(--transition);
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, 0.3);
+	z-index: 999;
+	opacity: 0;
+	visibility: hidden;
+	transition: var(--transition);
 
-    &.active {
-        opacity: 1;
-        visibility: visible;
-    }
+	&.active {
+		opacity: 1;
+		visibility: visible;
+	}
 }

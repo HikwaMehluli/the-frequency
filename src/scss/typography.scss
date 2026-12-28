@@ -20,31 +20,21 @@
 	font-style: normal;
 }
 
-[class^="icon-"]:before, [class*=" icon-"]:before {
+.icon-heart::before {
 	font-family: "mixtape-icons";
 	font-style: normal;
 	font-weight: normal;
+	font-variant: normal;
+	text-transform: none;
+	line-height: 1em;
 	display: inline-block;
 	text-decoration: inherit;
 	width: 1em;
 	margin-right: .2em;
 	text-align: center;
-	font-variant: normal;
-	text-transform: none;
-	line-height: 1em;
 	margin-left: .2em;
+	content: '\e800';
 }
- 
-.icon-heart:before { content: '\e800'; }
-.icon-play:before { content: '\e801'; }
-.icon-stop:before { content: '\e802'; }
-.icon-fast-fw:before { content: '\e803'; }
-.icon-fast-bw:before { content: '\e804'; }
-.icon-desktop:before { content: '\e805'; }
-.icon-switch:before { content: '\e806'; }
-.icon-instagram:before { content: '\e807'; }
-.icon-mobile:before { content: '\e808'; }
-.icon-twitter:before { content: '\e809'; }
 
 
 :root {
@@ -101,23 +91,6 @@ a {
 
 	&:hover {
 		color: var(--accent-color);
-	}
-
-	&.btn {
-		background-color: var(--accent-color);
-		border: 2px solid var(--accent-color);
-		color: var(--white-color);
-
-		border-radius: 5px;
-		display: inline-block;
-		padding: 10px;
-		text-transform: capitalize;
-
-		&:hover {
-			background-color: transparent;
-			border: 2px solid var(--white-color);
-			color: var(--white-color);
-		}
 	}
 }
 

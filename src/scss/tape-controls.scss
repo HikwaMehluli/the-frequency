@@ -3,68 +3,68 @@
 //
 
 ul.controls-container {
-    list-style: none;
-    width: 100%;
-    margin: 0 50px;
-    padding: 0;
-    // Keep all five buttons on one row, even on small screens.
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: center;
-    gap: clamp(4px, 1.5vw, 10px);
+	list-style: none;
+	width: 100%;
+	margin: 0 50px;
+	padding: 0;
+	// Keep all five buttons on one row, even on small screens.
+	display: flex;
+	flex-wrap: nowrap;
+	justify-content: center;
+	gap: clamp(4px, 1.5vw, 10px);
 
-    // Display Icons
-    li.forward-btn span:before {
-        content: '\e803';
-    }
+	// Display Icons
+	li.forward-btn span::before {
+		content: '\e803';
+	}
 
-    li.rewind-btn span:before {
-        content: '\e804';
-    }
+	li.rewind-btn span::before {
+		content: '\e804';
+	}
 
-    li.stop-btn span:before {
-        content: '\e802';
-    }
+	li.stop-btn span::before {
+		content: '\e802';
+	}
 
-    li.play-btn span:before {
-        content: '\e801';
-    }
+	li.play-btn span::before {
+		content: '\e801';
+	}
 
-    li.switch-btn span:before {
-        content: '\e806';
-        font-weight: 600;
-    }
+	li.switch-btn span::before {
+		content: '\e806';
+		font-weight: 600;
+	}
 }
 
 // Single Control Button/Icon
 ul.controls-container li {
-    background-color: var(--white-color);
-    border: 2px solid var(--black-color);
-    border-radius: 15px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: clamp(8px, 2vw, 15px) clamp(12px, 4vw, 35px);
-    font-size: clamp(14px, 3vw, 18px);
-    text-transform: uppercase;
-    transition: var(--transition);
-    cursor: pointer;
-    user-select: none;
+	background-color: var(--white-color);
+	border: 2px solid var(--black-color);
+	border-radius: 15px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: clamp(8px, 2vw, 15px) clamp(12px, 4vw, 35px);
+	font-size: clamp(14px, 3vw, 18px);
+	text-transform: uppercase;
+	transition: var(--transition);
+	cursor: pointer;
+	user-select: none;
 
-    // Icons
-    span:before {
-        font-family: "mixtape-icons";
-        color: var(--black-color);
-    }
+	// Icons
+	span::before {
+		font-family: "mixtape-icons";
+		color: var(--black-color);
+	}
 
-    // Pressed or hovered button
-    &:hover,
-    &.active-btn {
-        background: transparent;
-        border: 2px solid var(--white-color);
+	// Pressed or hovered button
+	&:hover,
+	&.active-btn {
+		background: transparent;
+		border-color: var(--white-color);
 
-        span:before {
-            color: var(--white-color);
-        }
-    }
+		span::before {
+			color: var(--white-color);
+		}
+	}
 }

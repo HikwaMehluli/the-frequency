@@ -106,9 +106,8 @@
 		top: 68.6%; // 260px / 379px
 		left: 13.3%; // 78px / 586px
 		font-family: "Swanky and Moo Moo", cursive;
-		font-size: 2rem !important;
+		font-size: 2rem;
 		font-weight: bold;
-		font-size: clamp(16px, 4vw, 32px);
 	}
 	
 	&.side-b-of-tape {
@@ -118,9 +117,7 @@
 }
 
 @media (max-width: 480px) {
-	.tape-cover {
-		.tape-name {
-			font-size: 1.5rem !important;
-		}
+	.tape-cover .tape-name {
+		font-size: 1.5rem;
 	}
 }

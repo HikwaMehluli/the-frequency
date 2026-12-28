@@ -13,8 +13,12 @@ const HOLD_SECONDS = 1.5; // keep a finished line on screen a little longer
 
 // ---- Parsing ------------------------------------------------------------ //
 
-const clock = (min, sec, fraction = '') =>
-	Number(min) * 60 + Number(sec) + (fraction ? Number(`0.${fraction}`) : 0);
+// "00:01:02,500" → seconds.
+function toSeconds(stamp) {
+	const m = stamp.trim().match(/(\d+):(\d+):(\d+)[,.](\d+)/);
+	if (!m) return 0;
+	return Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]) + Number(`0.${m[4]}`);
+}
 
 // Share a line's time between its words, weighted by word length.
 function spreadWords(text, start, end) {
@@ -29,7 +33,7 @@ function spreadWords(text, start, end) {
 	});
 }
 
-// .srt → { cues: [{ start, end, words }], wordLevel }
+// .srt → { cues: [{ start, end, words }], items }
 export function parseSRT(raw) {
 	const items = raw
 		.replace(/^\uFEFF/, '')
@@ -40,17 +44,14 @@ export function parseSRT(raw) {
 			const lines = block.split('\n');
 			const at = lines.findIndex((line) => line.includes('-->'));
 			if (at < 0) return null;
-			const [from, to] = lines[at].split('-->').map((stamp) => {
-				const m = stamp.trim().match(/(\d+):(\d+):(\d+)[,.](\d+)/);
-				return m ? clock(Number(m[1]) * 60 + Number(m[2]), m[3], m[4]) : 0;
-			});
+			const [from, to] = lines[at].split('-->').map(toSeconds);
 			const text = lines.slice(at + 1).join(' ').replace(/<[^>]+>/g, '').trim();
 			return text ? { start: from, end: to, text } : null;
 		})
 		.filter(Boolean)
 		.sort((a, b) => a.start - b.start);
 
-	if (!items.length) return { cues: [], wordLevel: false, items };
+	if (!items.length) return { cues: [], items };
 
 	// One word per cue? Then the file already has word timing.
 	const sizes = items.map((item) => item.text.split(/\s+/).length).sort((a, b) => a - b);
@@ -58,7 +59,6 @@ export function parseSRT(raw) {
 
 	if (!wordLevel) {
 		return {
-			wordLevel,
 			items,
 			cues: items.map((item) => ({
 				start: item.start,
@@ -86,7 +86,7 @@ export function parseSRT(raw) {
 		const last = cue.words[cue.words.length - 1];
 		last.text = last.text.trimEnd();
 	});
-	return { cues, wordLevel, items };
+	return { cues, items };
 }
 
 // Lines from one .srt + word timing from another (one word per cue).
@@ -113,7 +113,7 @@ export function mergeLinesWithWords(lines, wordFile) {
 	});
 
 	if (same / total < 0.95) return null; // the two files are not the same lyrics
-	return { cues, wordLevel: true };
+	return { cues };
 }
 
 // Pick the best source for a song (see the list at the top of this file).
@@ -142,21 +142,7 @@ async function fetchText(url) {
 }
 
 // Index of the last cue that starts at or before `time` (-1 if none yet).
-function findAt(list, time) {
-	let low = 0;
-	let high = list.length - 1;
-	let found = -1;
-	while (low <= high) {
-		const mid = (low + high) >> 1;
-		if (list[mid].start <= time) {
-			found = mid;
-			low = mid + 1;
-		} else {
-			high = mid - 1;
-		}
-	}
-	return found;
-}
+const findAt = (list, time) => list.findLastIndex((cue) => cue.start <= time);
 
 // ---- Display ------------------------------------------------------------ //
 

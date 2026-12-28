@@ -6,24 +6,19 @@ export function initSidebar() {
 	const closeBtn = document.getElementById('sidebarClose');
 	const overlay = document.getElementById('sidebarOverlay');
 
-	const show = () => {
-		menu.classList.add('active');
-		overlay.classList.add('active');
+	const setOpen = (open) => {
+		menu.classList.toggle('active', open);
+		overlay.classList.toggle('active', open);
 	};
 
-	const hide = () => {
-		menu.classList.remove('active');
-		overlay.classList.remove('active');
-	};
-
-	openBtn.addEventListener('click', show);
-	closeBtn.addEventListener('click', hide);
-	overlay.addEventListener('click', hide);
+	openBtn.addEventListener('click', () => setOpen(true));
+	closeBtn.addEventListener('click', () => setOpen(false));
+	overlay.addEventListener('click', () => setOpen(false));
 
 	// Close the sidebar when pressing Escape.
 	document.addEventListener('keydown', (event) => {
 		if (event.key === 'Escape') {
-			hide();
+			setOpen(false);
 		}
 	});
 }

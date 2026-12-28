@@ -30,18 +30,15 @@ const DEFAULTS = {
 	sideATitle: 'The Frequency - Side A',
 	sideBTitle: 'The Frequency - Side B',
 	songs: [
-		'Dream Girl',
-		
 		'Wake Up, My Afros',
+		'Dream Girl',
 		'Ama Feelings',
 		'Thula Wena',
 		'Bass Culture',
 		'I Wish You Could See',
-		'Anomaly',
-		
+		'Anomaly',	
 		'Let My People Be Free',
 	],
-	fallbackMessage: 'HTML5 audio not supported',
 	initialVolume: 0.7,
 
 	// The contact row at the bottom of the sidebar menu.
@@ -104,7 +101,6 @@ function playSound(name, loop = false) {
 // One song on the tape.
 class Song {
 	constructor(name) {
-		this.name = name;
 		this.src = `${SONGS_PATH}${name}.${AUDIO_TYPE}?v=${MUSIC_VERSION}`;
 		this.lyricFiles = {
 			srt: `${LYRICS_PATH}${name}.srt?v=${MUSIC_VERSION}`,
@@ -130,13 +126,12 @@ class Song {
 }
 
 // One side of the cassette (a list of songs with a total running time).
-class Side {
-	constructor(name, songs, status) {
-		this.name = name;
-		this.songs = songs;
-		this.status = status; // 'start', 'middle' or 'end'
-		this.duration = songs.reduce((sum, song) => sum + song.duration, 0);
-	}
+function makeSide(songs, status) {
+	return {
+		songs,
+		status, // 'start', 'middle' or 'end'
+		duration: songs.reduce((sum, song) => sum + song.duration, 0),
+	};
 }
 
 export class Cassette {
@@ -150,7 +145,6 @@ export class Cassette {
 		this.elapsed = 0; // seconds travelled while rewinding / forwarding
 		this.lastAction = ''; // 'play', 'rewind' or 'forward'
 		this.isMoving = false;
-		this.isSeeking = false;
 		this.timerId = undefined;
 		this.moveSound = undefined;
 		this.scrubSong = null; // song whose lyrics are showing while seeking
@@ -192,8 +186,8 @@ export class Cassette {
 		await Promise.all(ready);
 
 		this.half = Math.ceil(total / 2);
-		this.sideA = new Side('sideA', songs.slice(0, this.half), 'start');
-		this.sideB = new Side('sideB', songs.slice(this.half), 'end');
+		this.sideA = makeSide(songs.slice(0, this.half), 'start');
+		this.sideB = makeSide(songs.slice(this.half), 'end');
 	}
 
 	activeSide() {
@@ -208,7 +202,6 @@ export class Cassette {
 		// The HTML5 audio element that actually plays the songs.
 		this.audio = document.createElement('audio');
 		this.audio.preload = 'auto';
-		this.audio.innerHTML = `<span>${this.options.fallbackMessage}</span>`;
 		this.audio.volume = this.options.initialVolume;
 		this.el.prepend(this.audio);
 
@@ -473,7 +466,6 @@ export class Cassette {
 
 	startTimer() {
 		this.elapsed = 0;
-		this.isSeeking = true;
 		this.setSidesStatus('middle');
 		this.tickStart = Date.now();
 		this.tickTime = 0;
@@ -504,9 +496,7 @@ export class Cassette {
 
 		// Pad each tick so the speed stays accurate.
 		const drift = Date.now() - this.tickStart - this.tickTime;
-		if (this.isSeeking) {
-			this.timerId = setTimeout(() => this.onTick(), SEEK_TICK_MS - drift);
-		}
+		this.timerId = setTimeout(() => this.onTick(), SEEK_TICK_MS - drift);
 	}
 
 	// Show the lyrics for whatever part of the tape is passing the head.
@@ -522,7 +512,6 @@ export class Cassette {
 
 	stopTimer() {
 		clearTimeout(this.timerId);
-		this.isSeeking = false;
 	}
 
 	// ---- Sidebar playlist & titles -------------------- //
@@ -551,7 +540,7 @@ export class Cassette {
 }
 
 // Kick the player off from the page.
-export function initCassette(selector, options = {}) {
+export function initCassette(selector, options) {
 	const element = document.querySelector(selector);
 	if (element) return new Cassette(element, options).init();
 	return undefined;

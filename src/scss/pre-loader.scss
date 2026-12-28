@@ -1,45 +1,45 @@
 .pre-loader-container {
-    // Sit in the middle of #mix-tape while the album loads.
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: min(150px, 30vw);
-    height: min(150px, 30vw);
-    transition: var(--transition);
+	// Sit in the middle of #mix-tape while the album loads.
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: min(150px, 30vw);
+	height: min(150px, 30vw);
+	transition: var(--transition);
 
-    // Fade the loader out once the album is ready.
-    &.hidden {
-        opacity: 0;
-        visibility: hidden;
-    }
+	// Fade the loader out once the album is ready.
+	&.hidden {
+		opacity: 0;
+		visibility: hidden;
+	}
 
-    .percentage {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        font-size: clamp(1.2rem, 3.5vw, 2rem);
-        font-weight: 700;
-        color: white;
-    }
+	.percentage {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		font-size: clamp(1.2rem, 3.5vw, 2rem);
+		font-weight: 700;
+		color: white;
+	}
 }
 
 .pre-loader {
-    border: 10px solid var(--white-color);
-    border-top: 10px solid var(--black-color);
-    border-radius: 50%;
-    width: 100%;
-    height: 100%;
-    animation: pre-loader-spin 2s linear infinite;
+	border: 10px solid var(--white-color);
+	border-top-color: var(--black-color);
+	border-radius: 50%;
+	width: 100%;
+	height: 100%;
+	animation: pre-loader-spin 2s linear infinite;
 }
 
 @keyframes pre-loader-spin {
-    0% {
-        transform: rotate(0deg);
-    }
+	0% {
+		transform: rotate(0deg);
+	}
 
-    100% {
-        transform: rotate(360deg);
-    }
+	100% {
+		transform: rotate(360deg);
+	}
 }
